@@ -12,7 +12,6 @@ const URL = process.env.PROBE_URL ?? 'http://localhost:8080/';
 const OUT = process.cwd().replace(/\\/g, '/') + '/.forgeax/smoke';
 
 const browser = await chromium.launch({
-  channel: 'msedge',
   headless: true,
   args: [
     '--enable-unsafe-webgpu',

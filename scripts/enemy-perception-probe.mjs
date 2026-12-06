@@ -27,7 +27,7 @@ const { chromium } = require2('playwright');
 const DEG = Math.PI / 180;
 const outDir = resolve('.forgeax/smoke');
 const errors = [];
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 page.on('pageerror', (e) => errors.push(String(e)));
 await page.goto(process.argv[2] ?? 'http://localhost:5173/', { waitUntil: 'networkidle' });

@@ -17,7 +17,7 @@ const { chromium } = require2('playwright');
 /** 允许的闪烁像素占比。实测：4 cm 描边 0.075%，7 cm 0.118%，10 cm 0.004%。 */
 const MAX_SHARE = 0.03;
 const outDir = resolve('.forgeax/smoke');
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));

@@ -28,7 +28,7 @@ const CX = 0;
 const CZ = -4.5;
 const INNER_R = 6.5;
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 page.on('pageerror', (e) => console.error('PAGEERROR:', e.message));
 await page.goto(base, { waitUntil: 'load' });

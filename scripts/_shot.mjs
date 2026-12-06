@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 const require2 = createRequire(process.cwd().replace(/\\/g,'/') + '/x.mjs');
 const { chromium } = require2('playwright');
-const b = await chromium.launch({ channel: 'msedge', headless: true });
+const b = await chromium.launch({ headless: true });
 const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0,120)));
 await p.goto('http://localhost:5173/', { waitUntil: 'networkidle' });

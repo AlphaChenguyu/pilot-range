@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 const require2 = createRequire(process.cwd().replace(/\\/g, '/') + '/x.mjs');
 const { chromium } = require2('playwright');
 const out = resolve('.forgeax/smoke');
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
 await page.waitForFunction(() => /\d/.test(document.getElementById('forgeax-fps')?.textContent ?? ''), undefined, { timeout: 90000 });

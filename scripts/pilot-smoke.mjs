@@ -20,8 +20,17 @@ const outDir = resolve(import.meta.dirname, '../.forgeax/smoke');
 await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch({
-  // Use the system Edge install: no browser download, real GPU stack.
-  channel: 'msedge',
+  // `channel: 'chromium'` is Playwright's NEW headless mode: the full Chromium
+  // binary launched with --headless=new. It has the real GPU stack, so WebGPU
+  // renders correctly.
+  //
+  // Two things this must NOT be:
+  //  - `channel: 'msedge'`: Edge's headless switch degrades to a headed window
+  //    on this machine, and every mouse.move here then drives the real cursor.
+  //  - plain `headless: true`: that picks chromium_headless_shell, which falls
+  //    back to the wgpu-webgl2 compatibility backend. That backend has no MSAA,
+  //    so the 4x skybox pipeline is rejected and the game never draws a frame.
+  channel: 'chromium',
   headless: true,
   args: [
     '--enable-unsafe-webgpu',

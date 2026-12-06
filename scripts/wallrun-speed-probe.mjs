@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
 const base = process.argv[2] ?? 'http://localhost:5173/';
 const outDir = '.forgeax/smoke';
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = [];
 page.on('pageerror', (e) => {

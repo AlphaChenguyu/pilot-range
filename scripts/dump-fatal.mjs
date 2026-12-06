@@ -14,7 +14,7 @@ const url = process.argv[2] ?? 'http://localhost:5173/';
 const waitMs = Number(process.argv[3] ?? 45000);
 const out = resolve(import.meta.dirname, '../.forgeax/smoke/fatal.txt');
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const logs = [];
 page.on('console', (m) => logs.push(`[${m.type()}] ${m.text()}`));

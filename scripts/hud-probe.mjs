@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
 const url = process.argv[2] ?? 'http://localhost:5173/';
 const outDir = resolve(import.meta.dirname, '../.forgeax/smoke');
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.goto(url, { waitUntil: 'load' });
 await page.waitForFunction(() => /\d/.test(document.getElementById('forgeax-fps')?.textContent ?? ''), undefined, { timeout: 90000 });

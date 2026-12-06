@@ -18,7 +18,7 @@ const outDir = resolve('.forgeax/smoke');
 
 const SENS = 0.0022; // rad per pointer-lock px, mirrors gameplay.ts
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const pageErrors = [];
 page.on('pageerror', (e) => pageErrors.push(e.message));

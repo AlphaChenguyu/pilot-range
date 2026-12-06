@@ -17,7 +17,7 @@ const grab = (name) => {
 };
 const payloads = { reload: grab('RELOAD_OUT_MP3'), reloaddone: grab('RELOAD_IN_MP3') };
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
 await page.goto('about:blank');
 

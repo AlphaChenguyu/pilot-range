@@ -18,7 +18,7 @@ const patches = [
   { name: 'wallLeft', x: 120, y: 300, w: 120, h: 80 },
   { name: 'cover', x: 320, y: 400, w: 120, h: 40 },
 ];
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.goto(process.argv[2] ?? 'http://localhost:5173/', { waitUntil: 'networkidle' });
 await page.waitForFunction(

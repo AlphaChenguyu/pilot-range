@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
 const url = process.argv[2] ?? 'http://localhost:5173/';
 const out = resolve(import.meta.dirname, '../.forgeax/smoke/startup-diag.txt');
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const lines = [];
 page.on('console', (m) => lines.push(`[console.${m.type()}] ${m.text()}\n${m.location()?.url ?? ''}`));

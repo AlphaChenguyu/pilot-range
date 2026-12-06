@@ -21,7 +21,7 @@ const base = process.argv[2] ?? 'http://localhost:5173/';
 const outDir = resolve('.forgeax/smoke');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const pageErrors = [];
 page.on('pageerror', (e) => pageErrors.push(e.message));

@@ -21,7 +21,6 @@ const outDir = resolve(import.meta.dirname, '../.forgeax/smoke');
 await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch({
-  channel: 'msedge',
   headless: true,
   args: [
     '--enable-unsafe-webgpu',
@@ -35,7 +34,7 @@ const errors = [];
 const logs = [];
 page.on('console', (m) => {
   const text = m.text();
-  if (text.startsWith('[tp]')) logs.push(text.slice(0, 200));
+  if (text.startsWith('[tp]') || text.startsWith('[viewmodel]')) logs.push(text.slice(0, 220));
   if (m.type() === 'error') errors.push(text.slice(0, 200));
 });
 page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`));

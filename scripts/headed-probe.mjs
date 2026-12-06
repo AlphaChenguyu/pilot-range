@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const base = process.argv[2] ?? 'http://localhost:5173/';
 const outDir = resolve('.forgeax/smoke');
 
-const browser = await chromium.launch({ channel: 'msedge', headless: false });
+const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.goto(base, { waitUntil: 'load' });
 try {

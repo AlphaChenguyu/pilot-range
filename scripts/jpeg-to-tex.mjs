@@ -22,7 +22,7 @@ if (!inPath || !outPath || !prefix) {
 const size = Number(sizeArg ?? 512);
 
 const b64 = readFileSync(inPath).toString('base64');
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
 const result = await page.evaluate(async ([dataUrl, target]) => {
   const img = new Image();

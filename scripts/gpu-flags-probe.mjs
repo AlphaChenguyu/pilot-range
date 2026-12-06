@@ -6,8 +6,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const combos = [
-  { name: 'edge + unsafe-webgpu', channel: 'msedge', args: ['--enable-unsafe-webgpu'] },
-  { name: 'edge + unsafe + vulkan', channel: 'msedge', args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-angle=vulkan'] },
+  { name: 'edge + unsafe-webgpu', args: ['--enable-unsafe-webgpu'] },
+  { name: 'edge + unsafe + vulkan', args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-angle=vulkan'] },
   { name: 'chromium + unsafe-webgpu', channel: 'chromium', args: ['--enable-unsafe-webgpu'] },
 ];
 

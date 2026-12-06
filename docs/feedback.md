@@ -138,3 +138,34 @@
 - Conclusion: asset/scene visualization requires the native ForgeAX Studio host. Host-side MCP Apps
   suspension is not something the project can work around.
 - Status: open (blocked by host, not by engine version)
+
+
+## 2026-12-06 · `addSystems` 在启动晚期静默不生效
+
+- Scope: engine 0.5.0, `registerAdvanceAnimationPlayer(world)` called from the detached
+  `apply()` async body (after `host.assets.load` resolved + `worldInstantiateScene`).
+- Expected: the animation advance system joins `Update` and the clip drives the joints.
+- Actual: `world.addSystems(Update, ...)` returns success (`.unwrap()` does not throw), every later
+  write in the same async block succeeds, and the system **never runs** — joints stay at the bind
+  pose `(0,0,0,1)` indefinitely. No error, no warning.
+- Evidence: `advanceAnimationPlayer(world, 0.5)` called by hand on the same world turns the joint
+  from `(0,0,0,1)` to `(0.0510, 0.0810, 0.0437, 0.9944)`, proving clip, skin and target binding are
+  all correct and only the scheduler is at fault.
+- Workaround: the project drives `advanceAnimationPlayer(world, dt)` itself from the camera system,
+  which already runs before `PROPAGATE_TRANSFORMS_SYSTEM`.
+- Consequence: "register a system and trust it" is not safe at this point in the boot order. Any
+  future late-boot system has to be verified by observable effect, not by the absence of an error.
+- Status: open (workaround in place, root cause unconfirmed)
+
+
+## 2026-12-06 · glTF importer names every skeleton the same
+
+- Scope: `forgeax asset import --path <model>.glb`, engine 0.5.0, a three.js sample soldier with
+  two skins (body + visor).
+- Expected: both skins import, or at least fail with the offending node named.
+- Actual: `ambiguous-source-key` — the importer emits `items.push({ kind: "skeleton", sourceIndex: i })`
+  with **no name**, so every skeleton derives the same source key `skeleton`. Any glTF with two or
+  more skins fails to import, and the error names neither the file nor the skin.
+- Workaround: `scripts/strip-glb-skin.mjs` removes one skin from the GLB (plus its nodes, and rewrites
+  `children` / `scene.nodes` / `skin.joints` / animation channel indices) before import.
+- Status: open

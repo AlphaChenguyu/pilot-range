@@ -84,3 +84,16 @@
 - 唯一还像"轮子"的是 12 行重叠分离，且引擎确实不做这件事（有实测）。
 - 音频（`engine-audio`）是 asset-driven（Clip + Loader + MusicScore + AcousticRegion），
   当前白盒是手写 WebAudio 合成、无素材；要做 3D 音乐/音效得先有音频资源，属功能待办。
+
+## 5. 骨骼动画的推进位置（2026-12-06）
+
+- **决定**：在 `pilot-range-camera` 系统里每帧调用 `advanceAnimationPlayer(world, dt)`，
+  不使用 `registerAdvanceAnimationPlayer(world)`。
+- **为什么不用注册式**：注册在 `apply()` 的异步块里发生（要等 `host.assets.load` 解析完），
+  此时 `addSystems` 返回成功但系统不进执行列表——见 `docs/feedback.md` 同日条目。
+- **顺序要求**：`pilot-range-camera` 声明 `before: [PROPAGATE_TRANSFORMS_SYSTEM]`，
+  它写出的关节 `Transform` 就是同一帧蒙皮要读的值；换系统就必须重新核对这个顺序。
+- **重开条件**：若引擎修复晚期 `addSystems`，或推进改到 `FixedUpdate`，
+  改回注册式之前必须先做关节双采样验证（相隔 600 ms 读同一关节，值必须变化）。
+  静态姿态与"动画没跑"在截图里不可区分，只有采样能区分。
+

@@ -158,7 +158,7 @@ const THIRD_PERSON_BACK = 3.6;
  * keeps its own metre-scale transforms, so the pilot needs the normal
  * over-the-shoulder height to clear the bottom HUD band.
  */
-const THIRD_PERSON_UP = -0.35;
+const THIRD_PERSON_UP = -0.45;
 const THIRD_PERSON_MIN = 1.2;
 const THIRD_PERSON_CLEARANCE = 0.12;
 /**
@@ -1148,7 +1148,6 @@ export const fpsPilot: Plugin = {
     let thirdPerson = false;
     /** Which locomotion clip the rig currently weights: 0 idle, 1 run, 2 walk. */
     let animChoice = 0;
-    /** Playback rate last written, so trivial speed drift does not spam writes. */
     let animRate = 1;
     /** Body yaw, smoothed toward the movement direction while moving. */
     let modelYaw = 0;

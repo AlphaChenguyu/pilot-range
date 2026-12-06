@@ -233,7 +233,7 @@ export const LEVEL_BOXES: readonly LevelBox[] = Object.freeze([
   box('beacon', 'Beacon Tower', [0, 6.5, -25], [1.5, 5.5, 1.5], 'accent'),
 ]);
 
-/** Player spawn: the staging area, facing down the range (-Z). */export const PLAYER_SPAWN = Object.freeze({ x: 0, y: 0.9, z: 25.5, yaw: 0 });
+/** Player spawn: the staging area, facing down the range (-Z). */export const PLAYER_SPAWN = Object.freeze({ x: 0, y: 0.9, z: 24, yaw: 0 });
 
 /**
  * Curved (arc) walls. TTF2's same-wall re-attach lock only exists on flat

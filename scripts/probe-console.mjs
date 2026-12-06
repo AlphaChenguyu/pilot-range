@@ -28,7 +28,7 @@ page.on('console', (m) => {
 page.on('pageerror', (e) => lines.push(`PAGEERR ${String(e).slice(0, 200)}`));
 
 await page.goto(URL, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
-await page.waitForTimeout(12000);
+await page.waitForTimeout(Number(process.env.PROBE_WAIT ?? 12000));
 
 const state = await page.evaluate(() => ({
   fps: document.querySelector('#forgeax-fps')?.textContent ?? 'n/a',

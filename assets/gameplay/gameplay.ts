@@ -17,7 +17,7 @@ import {
 } from '@forgeax/engine/navigation';
 import { CharacterController, Collider, type PhysicsWorld } from '@forgeax/engine/physics';
 import type { Plugin } from '@forgeax/engine/plugin';
-import { Camera, MeshFilter, Visibility, VisibilityStateValue } from '@forgeax/engine/render';
+import { Camera, Visibility, VisibilityStateValue } from '@forgeax/engine/render';
 import {
   DEFAULT_CONFIG,
   PLAYER_CHANNEL,
@@ -31,10 +31,9 @@ import { PROPAGATE_TRANSFORMS_SYSTEM, ChildOf, Name, Transform, worldInstantiate
 import {
   AnimationPlayer,
   AnimationTargetId,
+  advanceAnimationPlayer,
   bindAnimationTargets,
   deriveAnimationTargetId,
-  advanceAnimationPlayer,
-
 } from '@forgeax/engine/animation';
 import { Skin, resolveSkinJoints } from '@forgeax/engine/skinning';
 import {
@@ -585,31 +584,8 @@ export const fpsPilot: Plugin = {
               skeleton: skin.value.skeleton,
               joints: Array.from(resolved.value),
             })
-            .unwrap();
-          console.log(
-            '[pilot-rig] skin resolved',
-            'entity',
-            member,
-            'joints',
-            resolved.value.length,
-            'paths',
-            skinAsset.jointPaths.length,
-            'mapSize',
-            nodeByName.size,
-            'samplePath',
-            skinAsset.jointPaths[0],
-          );
+            .unwrap(          );
         }
-        let meshCount = 0;
-        for (const member of world.iterDescendants(rigRoot)) {
-          if (world.hasComponent(member, MeshFilter)) meshCount += 1;
-        }
-        console.log('[pilot-rig] subtree meshes', meshCount, 'root', rigRoot);
-        setTimeout(() => {
-          const p = world.get(player, Transform).unwrap().pos;
-          const c = world.get(camera, Transform).unwrap().pos;
-          console.log('[pilot-rig] playerPos', Array.from(p).join(','), 'camPos', Array.from(c).join(','));
-        }, 3000);
         // Clip targets are keyed by the glTF node path from the scene root, so
         // every joint needs the same path-derived id the importer used.
         const targets: EntityHandle[] = [];
@@ -654,31 +630,6 @@ export const fpsPilot: Plugin = {
         // so the tick is driven from the camera system instead — that system
         // already runs before transform propagation, which is exactly the
         // ordering the skinning pass needs.
-        console.log('[pilot-rig] rig bound, manual advance enabled');
-        // Compare the ids the importer baked into the clip against the ids the
-        // instantiated subtree derives. A mismatch binds without error but
-        // leaves every joint untouched.
-        const clipPayload = host.assets.read(idle) as {
-          readonly channels?: readonly { readonly targetId?: string }[];
-        };
-        console.log(
-          '[pilot-rig] clipTargetIds',
-          (clipPayload.channels ?? []).slice(0, 3).map((c) => c.targetId).join(' | '),
-        );
-        console.log(
-          '[pilot-rig] sceneTargetIds',
-          targets.slice(0, 3).map((t) => world.get(t, AnimationTargetId).unwrap().value).join(' | '),
-        );
-        // Ground truth for "is it animating": sample one joint's rotation twice
-        // a second apart. Frozen bind pose means the advance system never ran.
-        const sampleJoint = targets[5] ?? targets[0];
-        if (sampleJoint !== undefined) {
-          setTimeout(() => {
-            const before = Array.from(world.get(sampleJoint!, Transform).unwrap().quat).join(',');
-            console.log('[pilot-rig] jointSample', before);
-          }, 3000);
-        }
-        console.log('[pilot-rig] animation system registered');
       } catch (error) {
         console.error('[pilot-rig] skinned rig unavailable', error);
       }
@@ -1528,7 +1479,6 @@ export const fpsPilot: Plugin = {
             // camera would otherwise hang in mid-air behind the pilot's head.
             if (locked && !uiPaused && input.keyboard.justPressedCode('KeyV')) {
               thirdPerson = !thirdPerson;
-              console.log('[camera-rig] thirdPerson', thirdPerson, 'rigRoot', rigRoot ?? 'none');
               // The skinned rig replaces the static body once it loads; until
               // then the authored mesh is all there is to show.
               const body = rigRoot ?? pilotBody;
@@ -1542,21 +1492,6 @@ export const fpsPilot: Plugin = {
                   state: thirdPerson ? VisibilityStateValue.hidden : VisibilityStateValue.inherited,
                 })
                 .unwrap();
-              const readBody = world.get(body, Visibility);
-              const readGun = world.get(gun, Visibility);
-              console.log(
-                '[camera-rig] vis body',
-                readBody.ok ? readBody.value.state : 'missing',
-                'gun',
-                readGun.ok ? readGun.value.state : 'missing',
-                'camPos',
-                world.get(camera, Transform).unwrap().pos.join(','),
-              );
-              const probeCam = () => {
-                const p = world.get(camera, Transform).unwrap().pos;
-                console.log('[camera-rig] +1s camPos', p.join(','));
-              };
-              setTimeout(probeCam, 1000);
             }
 
             // ---- abilities: Q stim / G frag / X core --------------------------

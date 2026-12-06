@@ -18,3 +18,8 @@ out-*.png
 out-preview.html
 *.log
 .DS_Store
+
+# SDK-installed capability docs. Regenerated verbatim by `forgeax sdk install`,
+# so tracking them publishes a third-party SDK's text and adds churn on every
+# SDK upgrade. They stay on disk for the agent; they just do not belong in git.
+skills/

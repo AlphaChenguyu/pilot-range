@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>关卡 v2 原型 · TTF2 式节拍</title>
+<style>
+  :root{
+    --bg:#0d1014; --panel:#14181f; --line:#2a313c; --text:#e6e9ef; --dim:#9aa4b2;
+    --amber:#f5a623; --blue:#5aa9f0; --purple:#a89bf5; --red:#ef6b6b; --green:#58c08a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 28px 56px;background:var(--bg);color:var(--text);
+       font:13px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  h1{font-size:20px;font-weight:600;margin:0 0 4px}
+  h2{font-size:13px;font-weight:600;margin:30px 0 10px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+  .sub{color:var(--dim);margin:0 0 18px;max-width:920px}
+  .row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .plan{width:430px}
+  .side{flex:1;min-width:360px}
+  svg{display:block;width:100%;height:auto}
+  .lbl{font:11px system-ui;fill:var(--dim)}
+  .tag{font:10px system-ui;fill:var(--dim);letter-spacing:.04em}
+  .beat{font:600 15px system-ui;letter-spacing:.06em}
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--dim);font-weight:500;white-space:nowrap}
+  td b{font-weight:500}
+  ul{margin:6px 0 0;padding-left:18px}li{margin:3px 0}
+  code{font:12px ui-monospace,Consolas,monospace;background:#1a1f27;padding:1px 5px;border-radius:4px;color:#cdd6e3}
+  .warn{border-left:3px solid var(--amber);padding-left:12px;color:var(--dim)}
+  .warn b{color:var(--amber)}
+  .chip{display:inline-block;padding:0 6px;border-radius:4px;font-size:11px;margin-right:5px}
+</style>
+</head>
+<body>
+
+<h1>关卡 v2 · TTF2 式节拍结构</h1>
+<p class="sub">
+TTF2 战役的关卡不是"一个大竞技场"，是<b>节拍链</b>：<b>竞技场 → 过渡跑酷段 → 竞技场 → 过渡 → 终局舞台</b>。竞技场里敌人永远站在高处和窗口，逼你墙跑/双跳；过渡段不是填充，是呼吸和教学，还负责把你送到下一个竞技场的"入场亮相位"。
+这一版按这个结构重排：<b>30 × 64 m，六个节拍，三个战斗区被两段跑酷隔开。</b>
+</p>
+
+<div class="row">
+  <div class="card plan">
+    <div style="font-size:12px;color:var(--dim);margin-bottom:8px">俯视 · 30 × 64 m，网格 1 m，南在下面</div>
+    <svg viewBox="0 0 420 600" role="img">
+      <defs>
+        <marker id="p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#e6e9ef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#58c08a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <rect x="80" y="50" width="240" height="512" fill="none" stroke="#3a4453" stroke-width="1"/>
+
+      <rect x="80" y="498" width="240" height="64" fill="#12261c" fill-opacity=".8" stroke="#58c08a" stroke-width="0.7"/>
+      <rect x="80" y="434" width="240" height="64" fill="#101a24" fill-opacity=".9" stroke="#58c08a" stroke-width="0.7" stroke-dasharray="4 3"/>
+      <rect x="80" y="306" width="240" height="128" fill="#1d2129" fill-opacity=".7" stroke="#3a4453" stroke-width="0.6"/>
+      <rect x="80" y="242" width="240" height="64" fill="#101a24" fill-opacity=".9" stroke="#5aa9f0" stroke-width="0.7" stroke-dasharray="4 3"/>
+      <rect x="80" y="114" width="240" height="128" fill="#1b2230" fill-opacity=".75" stroke="#3a4453" stroke-width="0.6"/>
+      <rect x="80" y="50" width="240" height="64" fill="#2a1a1a" fill-opacity=".8" stroke="#3a4453" stroke-width="0.6"/>
+
+      <text class="beat" x="88" y="534" fill="#58c08a">0 亮相</text>
+      <text class="beat" x="88" y="470" fill="#58c08a">1 滑铲管</text>
+      <text class="beat" x="88" y="330" fill="#e6e9ef">2 竞技场 A</text>
+      <text class="beat" x="88" y="258" fill="#5aa9f0">3 墙跑横移</text>
+      <text class="beat" x="88" y="138" fill="#e6e9ef">4 竞技场 B</text>
+      <text class="beat" x="88" y="72" fill="#ef6b6b">5 终局</text>
+
+      <path d="M200 552 L200 500" stroke="#e6e9ef" stroke-width="1.4" fill="none" marker-end="url(#p1)"/>
+      <circle cx="200" cy="556" r="5" fill="#e6e9ef"/>
+
+      <path d="M200 494 L200 476 L244 470 L244 442" stroke="#58c08a" stroke-width="18" fill="none" stroke-opacity=".22"/>
+      <path d="M200 494 L200 476 L244 470 L244 442" stroke="#58c08a" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+      <text class="tag" x="252" y="472" fill="#58c08a">3 m 宽 · 净高 1.3</text>
+      <text class="tag" x="252" y="484" fill="#58c08a">只有滑铲能过，敌人绕行</text>
+
+      <rect x="96" y="354" width="40" height="48" fill="#26303d" stroke="#5c6a7e" stroke-width="0.7"/>
+      <text class="tag" x="100" y="350">箱塔 +4</text>
+      <rect x="264" y="322" width="40" height="48" fill="#26303d" stroke="#5c6a7e" stroke-width="0.7"/>
+      <text class="tag" x="268" y="318">箱塔 +4</text>
+      <rect x="168" y="368" width="64" height="6" fill="#33404f" stroke="#5c6a7e" stroke-width="0.4"/>
+      <text class="tag" x="172" y="384">矮墙 h1</text>
+      <rect x="248" y="404" width="32" height="24" fill="#2c3646" stroke="#5c6a7e" stroke-width="0.5"/>
+
+      <rect x="88" y="250" width="96" height="48" fill="#12161c" stroke="#f5a623" stroke-width="0.6" stroke-dasharray="3 3"/>
+      <text class="tag" x="100" y="292" fill="#f5a623">−2 沟 · 掉下去绕回</text>
+      <rect x="80" y="242" width="8" height="64" fill="#33404f" stroke="#5aa9f0" stroke-width="0.8"/>
+      <text class="tag" x="112" y="246" fill="#5aa9f0">6 m 墙跑面</text>
+
+      <rect x="168" y="146" width="64" height="64" fill="#241f3a" fill-opacity=".85" stroke="#a89bf5" stroke-width="0.9"/>
+      <text class="tag" x="200" y="182" text-anchor="middle" fill="#a89bf5">高台 +4</text>
+      <rect x="248" y="114" width="48" height="112" fill="#1e2c3d" fill-opacity=".9" stroke="#5aa9f0" stroke-width="0.9"/>
+      <text class="tag" x="252" y="170" fill="#5aa9f0" transform="rotate(-90 252 170)">东连廊 +3</text>
+      <rect x="128" y="146" width="6" height="64" fill="#33404f" stroke="#e6e9ef" stroke-width="0.4"/>
+      <rect x="128" y="162" width="6" height="32" fill="none" stroke="#e6e9ef" stroke-width="0.4" stroke-dasharray="2 3"/>
+      <text class="tag" x="96" y="210">滑铲墙 · 洞 1.3</text>
+      <rect x="96" y="226" width="20" height="20" fill="#2b323c" stroke="#5c6a7e" stroke-width="0.5"/>
+      <rect x="284" y="226" width="20" height="20" fill="#2b323c" stroke="#5c6a7e" stroke-width="0.5"/>
+
+      <rect x="144" y="90" width="112" height="24" fill="#2c3646" stroke="#5c6a7e" stroke-width="0.5"/>
+      <text class="tag" x="144" y="128">三级台阶 +3（敌人也上）</text>
+      <circle cx="200" cy="74" r="16" fill="#3a2222" stroke="#ef6b6b" stroke-width="1.2"/>
+      <text class="tag" x="222" y="100" fill="#ef6b6b">核心塔 12 m · 地标</text>
+
+      <path d="M200 548 L200 96" stroke="#e6e9ef" stroke-width="1.6" fill="none" marker-end="url(#p1)" opacity=".55"/>
+      <path d="M290 460 C300 400 300 340 300 300" stroke="#5aa9f0" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+      <text class="tag" x="304" y="380" fill="#5aa9f0" transform="rotate(90 304 380)">侧翼绕行</text>
+
+      <g stroke="#58c08a" stroke-width="1" fill="none">
+        <circle cx="200" cy="396" r="4.5"/><circle cx="150" cy="424" r="4.5"/>
+        <circle cx="248" cy="418" r="4.5"/><circle cx="204" cy="340" r="4.5"/>
+      </g>
+      <g stroke="#5aa9f0" stroke-width="1" fill="none">
+        <circle cx="200" cy="218" r="4.5"/><circle cx="170" cy="196" r="4.5"/>
+        <circle cx="272" cy="196" r="4.5"/><circle cx="112" cy="238" r="4.5"/>
+        <circle cx="236" cy="158" r="4.5"/>
+      </g>
+      <g stroke="#ef6b6b" stroke-width="1" fill="none">
+        <circle cx="200" cy="104" r="4.5"/><circle cx="160" cy="104" r="4.5"/>
+        <circle cx="240" cy="104" r="4.5"/><circle cx="200" cy="78" r="6"/>
+        <circle cx="272" cy="126" r="4.5"/><circle cx="128" cy="150" r="4.5"/>
+      </g>
+
+      <g stroke="#5c6a7e" stroke-width="0.5">
+        <line x1="80" y1="586" x2="320" y2="586"/>
+        <line x1="80" y1="582" x2="80" y2="590"/>
+        <line x1="320" y1="582" x2="320" y2="590"/>
+      </g>
+      <text class="tag" x="200" y="598" text-anchor="middle">30 m</text>
+    </svg>
+    <div style="font-size:11.5px;color:var(--dim);line-height:1.95;margin-top:8px">
+      <span class="chip" style="background:#12261c;color:#58c08a">无战斗</span>
+      <span class="chip" style="background:#1d2129;color:#e6e9ef">竞技场</span>
+      <span class="chip" style="background:#2a1a1a;color:#ef6b6b">终局舞台</span><br>
+      <span style="color:#58c08a">○ W1</span>　<span style="color:#5aa9f0">○ W2</span>　<span style="color:#ef6b6b">○ W3</span>（大圈＝精英）<br>
+      绿粗线＝滑铲管　蓝虚＝侧翼绕行　琥珀框＝掉落沟
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <div style="font-size:12px;color:var(--dim);margin-bottom:8px">六个节拍 · 每段干什么</div>
+      <table>
+        <tr><th>节拍</th><th>空间</th><th>时长</th><th>作用</th></tr>
+        <tr><td><b style="color:#58c08a">0 亮相</b></td><td>30 × 8 安全区</td><td>5 s</td>
+            <td>出生第一眼看到<b>核心塔</b>（12 m，57 m 外）—— 全程唯一地标，永远知道往哪走。补弹架、1.2 m 闸门</td></tr>
+        <tr><td><b style="color:#58c08a">1 滑铲管</b></td><td>3 m 宽 × 8 m 长，净高 1.3</td><td>4 s</td>
+            <td>S 形硬管道，站着进不去、必须滑铲。教学 + 缓冲，敌人绕 12 m 走不出来 → 逃命通道</td></tr>
+        <tr><td><b>2 竞技场 A</b></td><td>30 × 16</td><td>20–30 s</td>
+            <td>第 1 波。两座 4 m 箱塔夹住，敌人<b>站塔上往下打</b>，不墙跑就换不到角度。入口处是第一次"看清战场"的亮相位</td></tr>
+        <tr><td><b style="color:#5aa9f0">3 墙跑横移</b></td><td>30 × 8，左侧 6 m 墙 + −2 沟</td><td>6 s</td>
+            <td>唯一通过方式：贴着 6 m 墙跑过整段，脚下是沟。掉下去要绕回起点重来 —— 把"墙跑"从炫技变成必经动作</td></tr>
+        <tr><td><b>4 竞技场 B</b></td><td>30 × 16</td><td>25–40 s</td>
+            <td>第 2 波。<b>立体三层</b>：地面 + 东连廊（+3）+ 中央高台（+4，只能双跳/墙跑上）。敌人在三层同时开火</td></tr>
+        <tr><td><b style="color:#ef6b6b">5 终局</b></td><td>30 × 8 + 台阶 + 核心塔</td><td>20–40 s</td>
+            <td>第 3 波。三级台阶把战场抬 3 m，核心塔下守重甲。舞台化收尾：塔是地标，也是最后一波的火力中心</td></tr>
+      </table>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--dim)">合计走完约 100 s 无战斗 + 90 s 战斗，<b style="color:var(--text)">一局 3–4 分钟</b>。想更长就加一组"竞技场 → 过渡"，结构不用改。</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div style="font-size:12px;color:var(--dim);margin-bottom:8px">TTF2 手法 → 本关落法</div>
+      <table>
+        <tr><th style="width:170px">TTF2 怎么做</th><th>这里怎么落</th></tr>
+        <tr><td>竞技场之间夹跑酷段，不夹走廊</td><td>节拍 1 滑铲管、节拍 3 墙跑横移 —— 两段都强制用移动技巧，不能坐着走过去</td></tr>
+        <tr><td>敌人站制高点，逼你垂直机动</td><td>节拍 2 箱塔 +4、节拍 4 三层同时开火、节拍 5 塔下守点</td></tr>
+        <tr><td>进场亮相：先给视野，再给压力</td><td>每个竞技场入口都在高位/开阔处，进场 2 秒内能看到全部敌人位置，之后才开火</td></tr>
+        <tr><td>地标引导，不给小地图箭头</td><td>核心塔 12 m 高，从出生点一路可见；三段战斗都朝它推进</td></tr>
+        <tr><td>掉下去有代价但不会死</td><td>节拍 3 的 −2 沟：掉下去要绕回起点，损失 8 秒，但不会被秒</td></tr>
+        <tr><td>敌人有"被绕后"的反应</td><td>已有 A-05 广播/A-07 朝向拴视线，墙跑绕后能打侧背</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<h2>波次怎么落在节拍上</h2>
+<div class="card">
+<table>
+  <tr><th style="width:90px">波次</th><th style="width:150px">节拍</th><th>敌人布置</th><th style="width:120px">玩家必须做的动作</th></tr>
+  <tr><td><b>W1 · 4 个</b></td><td>节拍 2</td><td>2 个在地面绕矮墙，2 个在两侧 4 m 箱塔上往下打</td><td>墙跑上塔换角度</td></tr>
+  <tr><td><b>W2 · 5 个</b></td><td>节拍 4</td><td>地面 2、东连廊 1、高台 1、侧翼绕后 1</td><td>双跳上高台 + 回头清侧翼</td></tr>
+  <tr><td><b>W3 · 6 个</b></td><td>节拍 5</td><td>台阶上 3、塔下 1 重甲、连廊 1、侧翼 1</td><td>借台阶高差打，不能站桩</td></tr>
+</table>
+<p style="margin:10px 0 0;font-size:12px;color:var(--dim)">节拍 1 和 3 <b style="color:var(--text)">不放敌人</b>。它们的价值是节奏，塞敌人会把"呼吸段"变成"送命段"。</p>
+</div>
+
+<h2>确认后会动到什么</h2>
+<div class="card warn">
+  <p style="margin:0 0 8px"><b>会变：</b> <code>LEVEL_BOXES</code> / <code>CURVED_WALLS</code>（渲染/碰撞/命中/导航全派生自它）· navmesh 重烘 + <code>NAV_MESH_DIGEST</code> 与 <code>nav.test.ts</code> 指纹 · 烘焙脚本加坡道 pitch · <code>ENEMY_SPAWNS</code> 按三个竞技场重排 · A 区与滑铲管的导航禁入区。</p>
+  <p style="margin:0 0 8px"><b>不变：</b> 移动系统、相机与光照、波次规则与结算、HUD。白边闪烁与关卡形状无关，单独修。</p>
+  <p style="margin:0"><b>要你拍板：</b> ① 一局 3–4 分钟这个长度够不够（想长我加一组竞技场）；② "不放敌人的过渡段"你认不认 —— 有人认为空段是浪费；③ 节拍 3 的掉落沟要不要（掉下去绕回起点 8 秒，惩罚不轻）。</p>
+</div>
+
+</body>
+</html>

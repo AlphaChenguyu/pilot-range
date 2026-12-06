@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-21-23-12-58",
+  "name": "Pilot Range",
+  "schemaVersion": "3.0.0",
+  "roots": {
+    "engine": "5f00b790-8c32-5aec-8d17-eeceec22c60c",
+    "frontend": "60294965-7cfb-54e8-8f29-20794a945191"
+  }
+}

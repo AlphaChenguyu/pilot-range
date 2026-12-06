@@ -1,0 +1,289 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "Character",
+        "vanguard_Mesh",
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:HeadTop_End",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftHand",
+        "mixamorig:LeftHandThumb1",
+        "mixamorig:LeftHandThumb2",
+        "mixamorig:LeftHandThumb3",
+        "mixamorig:LeftHandThumb4",
+        "mixamorig:LeftHandIndex1",
+        "mixamorig:LeftHandIndex2",
+        "mixamorig:LeftHandIndex3",
+        "mixamorig:LeftHandIndex4",
+        "mixamorig:LeftHandMiddle1",
+        "mixamorig:LeftHandMiddle2",
+        "mixamorig:LeftHandMiddle3",
+        "mixamorig:LeftHandMiddle4",
+        "mixamorig:LeftHandRing1",
+        "mixamorig:LeftHandRing2",
+        "mixamorig:LeftHandRing3",
+        "mixamorig:LeftHandRing4",
+        "mixamorig:LeftHandPinky1",
+        "mixamorig:LeftHandPinky2",
+        "mixamorig:LeftHandPinky3",
+        "mixamorig:LeftHandPinky4",
+        "mixamorig:RightShoulder",
+        "mixamorig:RightArm",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightHand",
+        "mixamorig:RightHandThumb1",
+        "mixamorig:RightHandThumb2",
+        "mixamorig:RightHandThumb3",
+        "mixamorig:RightHandThumb4",
+        "mixamorig:RightHandIndex1",
+        "mixamorig:RightHandIndex2",
+        "mixamorig:RightHandIndex3",
+        "mixamorig:RightHandIndex4",
+        "mixamorig:RightHandMiddle1",
+        "mixamorig:RightHandMiddle2",
+        "mixamorig:RightHandMiddle3",
+        "mixamorig:RightHandMiddle4",
+        "mixamorig:RightHandRing1",
+        "mixamorig:RightHandRing2",
+        "mixamorig:RightHandRing3",
+        "mixamorig:RightHandRing4",
+        "mixamorig:RightHandPinky1",
+        "mixamorig:RightHandPinky2",
+        "mixamorig:RightHandPinky3",
+        "mixamorig:RightHandPinky4",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToeBase",
+        "mixamorig:LeftToe_End",
+        "mixamorig:RightUpLeg",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToeBase",
+        "mixamorig:RightToe_End"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "pilot.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:vanguard_Mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:vanguard_visor"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:vanguard_Mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24a48-819a-73ff-bef6-0818d143333c",
+          "slotName": "VanguardBodyMat",
+          "sourceKey": "material:VanguardBodyMat"
+        }
+      ]
+    },
+    "mesh:vanguard_visor": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24a48-819a-73ff-bef6-08178d2e451f",
+          "slotName": "Vanguard_VisorMat",
+          "sourceKey": "material:Vanguard_VisorMat"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a24a48-8199-7f37-84f7-6e6a6eb7cc0d",
+      "kind": "mesh",
+      "name": "vanguard_Mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:vanguard_Mesh"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081687cc4a9c",
+      "kind": "mesh",
+      "name": "vanguard_visor",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:vanguard_visor"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-08178d2e451f",
+      "kind": "material",
+      "name": "Vanguard_VisorMat",
+      "sourceIndex": 0,
+      "sourceKey": "material:Vanguard_VisorMat"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-0818d143333c",
+      "kind": "material",
+      "name": "VanguardBodyMat",
+      "sourceIndex": 1,
+      "sourceKey": "material:VanguardBodyMat"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081943831f52",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081abe7efc4c",
+      "kind": "texture",
+      "name": "file2",
+      "sourceIndex": 0,
+      "sourceKey": "texture:file2"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081bc0a2fd31",
+      "kind": "texture",
+      "name": "vanguard_vanguard_diffuse_tga",
+      "sourceIndex": 1,
+      "sourceKey": "texture:vanguard_vanguard_diffuse_tga"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081c90bdc0b7",
+      "kind": "sampler",
+      "name": "file2",
+      "sourceIndex": 0,
+      "sourceKey": "sampler:file2"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081d3542085f",
+      "kind": "sampler",
+      "name": "vanguard_vanguard_diffuse_tga",
+      "sourceIndex": 1,
+      "sourceKey": "sampler:vanguard_vanguard_diffuse_tga"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081ed21c31e4",
+      "kind": "skeleton",
+      "sourceIndex": 0,
+      "sourceKey": "skeleton"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-081fa21d4fa3",
+      "kind": "skin",
+      "sourceIndex": 0,
+      "sourceKey": "skin"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-0820e43aa690",
+      "kind": "animation-clip",
+      "name": "Idle",
+      "sourceIndex": 0,
+      "sourceKey": "animation-clip:Idle"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-0821907261b8",
+      "kind": "animation-clip",
+      "name": "Run",
+      "sourceIndex": 1,
+      "sourceKey": "animation-clip:Run"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-0822d5c7aeba",
+      "kind": "animation-clip",
+      "name": "TPose",
+      "sourceIndex": 2,
+      "sourceKey": "animation-clip:TPose"
+    },
+    {
+      "guid": "01a24a48-819a-73ff-bef6-08234fa8402e",
+      "kind": "animation-clip",
+      "name": "Walk",
+      "sourceIndex": 3,
+      "sourceKey": "animation-clip:Walk"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Dependency + build output
+node_modules/
+dist/
+release/
+
+# Local generated state: DDC, catalog cache, smoke shots, preview logs
+.forgeax/
+
+# Asset workspace: originals and staging copies are not author source
+.assetlib/downloads/
+.assetlib/staging/
+
+# Pre-upgrade snapshot of author sources (duplicate of a past revision)
+.backup/
+
+# Scratch output from one-off probes
+out-*.png
+out-preview.html
+*.log
+.DS_Store

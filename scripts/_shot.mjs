@@ -1,0 +1,18 @@
+import { createRequire } from 'node:module';
+const require2 = createRequire(process.cwd().replace(/\\/g,'/') + '/x.mjs');
+const { chromium } = require2('playwright');
+const b = await chromium.launch({ channel: 'msedge', headless: true });
+const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0,120)));
+await p.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
+await p.waitForTimeout(9000);
+await p.mouse.click(640, 360);
+await p.waitForTimeout(1500);
+await p.screenshot({ path: '.forgeax/smoke/shot-idle.png' });
+await p.screenshot({ path: '.forgeax/smoke/zoom-cover.png', clip: { x: 250, y: 340, width: 460, height: 130 } });
+await p.keyboard.down('KeyW'); await p.waitForTimeout(700); await p.keyboard.up('KeyW');
+await p.mouse.move(700, 360, { steps: 8 });
+await p.waitForTimeout(1200);
+await p.screenshot({ path: '.forgeax/smoke/shot-move.png' });
+console.log(JSON.stringify({ errs: errs.slice(0,2) }));
+await b.close();
